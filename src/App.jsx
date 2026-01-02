@@ -1,33 +1,14 @@
-
-import Card from './components/Card';
-import GameHeader from './components/GameHeader';
-import { WinMessage } from './components/WinMessage';
-import { useGameLogic } from './hooks/useGameLogic';
-
-const cardValues = [
-  "🍌","🍎","🍏","🍐","🍊","🍋","🍉","🍇",
-  "🍌","🍎","🍏","🍐","🍊","🍋","🍉","🍇"
-];
-
+import { BrowserRouter, Routes, Route } from "react-router";
+import  Home  from "./pages/Home";
+import CoinDetail from './pages/CoinDetail';
 function App() {
-    const {cards, score , moves , isGameComplete ,initializeGame , handleCardClick} =useGameLogic(cardValues)
-
   return (
-    <div className="app">
-      <GameHeader score={score} moves={moves} onReset = {initializeGame} />
-     
-     {isGameComplete ?   <WinMessage moves={moves}/> : <div className="cards-grid">
-        {cards.map((card) => (
-          <Card
-            key={card.id}
-            card={card}
-            onClick={() => handleCardClick(card)}
-          />
-        ))}
-      </div> }
-      
-      
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/coin/:id" element={<CoinDetail/>} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
